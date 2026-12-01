@@ -39,7 +39,7 @@ class RankingService(BaseModuleService):
         return None
 
     def _cross_action_post(self, entry_id: int, action: str, entry: dict[str, Any],
-                           old_status: str) -> None:
+                           old_status: str, remark: str | None = None) -> None:
         """排名确认后通知奖项模块更新颁发对象。"""
         if action == "确认排名":
             event_name = (entry.get("计算依据") or "").strip()

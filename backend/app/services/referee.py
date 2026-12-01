@@ -61,7 +61,7 @@ class RefereeService(BaseModuleService):
         return None
 
     def _cross_action_post(self, entry_id: int, action: str, entry: dict[str, Any],
-                           old_status: str) -> None:
+                           old_status: str, remark: str | None = None) -> None:
         """裁判确认后通知赛项，校验裁判数量是否满足需求。"""
         if action == "安排执裁":
             event_name = (entry.get("执裁项目") or "").strip()

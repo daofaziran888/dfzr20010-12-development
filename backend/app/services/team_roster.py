@@ -44,7 +44,7 @@ class TeamRosterService(BaseModuleService):
         return None
 
     def _cross_action_post(self, entry_id: int, action: str, entry: dict[str, Any],
-                           old_status: str) -> None:
+                           old_status: str, remark: str | None = None) -> None:
         """审核名册后同步更新运动员的总数统计。"""
         if action == "审核名册":
             team_name = (entry.get("代表队名称") or "").strip()

@@ -20,6 +20,7 @@ from app.services.contingency import ContingencyService
 from app.services.certificate import CertificateService
 from app.services.summary import SummaryService
 from app.services.legacy import LegacyService
+from app.services.camera_handover import CameraHandoverService
 
 SERVICES: dict[str, BaseModuleService] = {
     "sport_event": SportEventService(),
@@ -40,6 +41,7 @@ SERVICES: dict[str, BaseModuleService] = {
     "certificate": CertificateService(),
     "summary": SummaryService(),
     "legacy": LegacyService(),
+    "camera_handover": CameraHandoverService(),
 }
 
 

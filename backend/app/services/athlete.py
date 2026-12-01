@@ -69,7 +69,7 @@ class AthleteService(BaseModuleService):
         return None
 
     def _cross_action_post(self, entry_id: int, action: str, entry: dict[str, Any],
-                           old_status: str) -> None:
+                           old_status: str, remark: str | None = None) -> None:
         """运动员登记后更新代表队人数。"""
         if action == "登记运动员":
             team_name = (entry.get("所属队伍") or "").strip()

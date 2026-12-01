@@ -77,11 +77,15 @@ class BaseModuleService:
         """子类可覆盖：创建后的跨模块联动操作。"""
         pass
 
-    def run_action(self, entry_id: int, action: str) -> tuple[dict[str, Any] | None, str]:
+    def run_action(
+        self, entry_id: int, action: str, remark: str | None = None
+    ) -> tuple[dict[str, Any] | None, str]:
         with store.edit(self.MODULE):
-            return self._run_action(entry_id, action)
+            return self._run_action(entry_id, action, remark=remark)
 
-    def _run_action(self, entry_id: int, action: str) -> tuple[dict[str, Any] | None, str]:
+    def _run_action(
+        self, entry_id: int, action: str, remark: str | None = None
+    ) -> tuple[dict[str, Any] | None, str]:
         entry = store.find(self.MODULE, entry_id)
         if entry is None:
             return None, f"{self.ENTITY} {entry_id} 不存在或已归档"
@@ -105,7 +109,7 @@ class BaseModuleService:
         entry["pending"] = target not in ("已确认", self.STATUS_ORDER[-1])
         entry["abnormal"] = action in self.NEGATIVE_ACTIONS
         # Cross-module action post hook
-        self._cross_action_post(entry_id, action, entry, old_status)
+        self._cross_action_post(entry_id, action, entry, old_status, remark)
         return entry, f"{self.ENTITY}已{action}"
 
     def _cross_action_validate(self, entry_id: int, action: str, entry: dict[str, Any]) -> str | None:
@@ -113,7 +117,7 @@ class BaseModuleService:
         return None
 
     def _cross_action_post(self, entry_id: int, action: str, entry: dict[str, Any],
-                           old_status: str) -> None:
+                           old_status: str, remark: str | None = None) -> None:
         """子类可覆盖：动作执行后的跨模块联动操作。"""
         pass
 

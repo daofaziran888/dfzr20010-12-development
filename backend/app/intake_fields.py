@@ -653,6 +653,46 @@ class LegacyInput(Intake):
     )
 
 
+class CameraHandoverInput(Intake):
+    '调度员和门岗在机位交接中核对场次、机位和平台，按交接单办理核定、验件与入场。'
+    field_1: str = Field(
+        alias='所属场次',
+        min_length=1,
+    )
+    field_2: str = Field(
+        alias='机位编号',
+        min_length=1,
+    )
+    field_3: str = Field(
+        alias='平台名称',
+        min_length=1,
+    )
+    field_4: str = Field(
+        alias='设备编号',
+        min_length=1,
+    )
+    field_5: str | None = Field(
+        alias='验件状态',
+        default=None,
+    )
+    field_6: str | None = Field(
+        alias='登记编号',
+        default=None,
+    )
+    field_7: str | None = Field(
+        alias='负责人',
+        default=None,
+    )
+    field_8: str | None = Field(
+        alias='生效版本',
+        default=None,
+    )
+    field_9: str | None = Field(
+        alias='备注说明',
+        default=None,
+    )
+
+
 PAYLOADS = {
     'sport_event': SportEventInput,
     'venue_plan': VenuePlanInput,
@@ -672,4 +712,5 @@ PAYLOADS = {
     'certificate': CertificateInput,
     'summary': SummaryInput,
     'legacy': LegacyInput,
+    'camera_handover': CameraHandoverInput,
 }

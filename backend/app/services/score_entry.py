@@ -90,7 +90,7 @@ class ScoreEntryService(BaseModuleService):
         return None
 
     def _cross_action_post(self, entry_id: int, action: str, entry: dict[str, Any],
-                           old_status: str) -> None:
+                           old_status: str, remark: str | None = None) -> None:
         """成绩确认后自动触发排名重算。"""
         if action == "录入成绩":
             match_name = (entry.get("对应场次") or "").strip()

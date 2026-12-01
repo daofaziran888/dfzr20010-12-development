@@ -58,7 +58,7 @@ class ProtestService(BaseModuleService):
         return None
 
     def _cross_action_post(self, entry_id: int, action: str, entry: dict[str, Any],
-                           old_status: str) -> None:
+                           old_status: str, remark: str | None = None) -> None:
         """仲裁申诉后处理：根据仲裁结果冻结/解冻成绩、调整场次状态。"""
         if action == "仲裁申诉":
             match_name = (entry.get("争议场次") or "").strip()

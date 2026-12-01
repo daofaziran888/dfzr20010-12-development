@@ -81,7 +81,7 @@ class SportEventService(BaseModuleService):
         return None
 
     def _cross_action_post(self, entry_id: int, action: str, entry: dict[str, Any],
-                           old_status: str) -> None:
+                           old_status: str, remark: str | None = None) -> None:
         """赛项确认后通知关联的时间线节点。"""
         if action == "登记赛项":
             event_name = (entry.get("项目名称") or "").strip()

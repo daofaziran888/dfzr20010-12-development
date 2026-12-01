@@ -19,7 +19,7 @@ class EquipmentService(BaseModuleService):
     NEGATIVE_ACTIONS = ["撤回记录"]
 
     def _cross_action_post(self, entry_id: int, action: str, entry: dict[str, Any],
-                           old_status: str) -> None:
+                           old_status: str, remark: str | None = None) -> None:
         """核验器材后将准备状态更新为已就绪。"""
         if action == "核验器材":
             entry["准备状态"] = "已就绪"

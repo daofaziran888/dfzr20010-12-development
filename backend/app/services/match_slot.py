@@ -92,7 +92,7 @@ class MatchSlotService(BaseModuleService):
         return None
 
     def _cross_action_post(self, entry_id: int, action: str, entry: dict[str, Any],
-                           old_status: str) -> None:
+                           old_status: str, remark: str | None = None) -> None:
         if action == "发布赛程":
             # Trigger timeline snapshot update
             timeline_nodes = list(store.rows("timeline"))
